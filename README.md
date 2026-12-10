@@ -61,7 +61,7 @@ Unlike single-prompt LLM wrappers, this project models the generation lifecycle 
 ### Run Locally
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/spring-langgraph-multi-agent-codegen.git
+   git clone https://github.com/olumide1128/spring-langgraph-multi-agent-codegen.git
    cd spring-langgraph-multi-agent-codegen
    ```
 
