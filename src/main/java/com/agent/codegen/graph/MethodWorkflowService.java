@@ -6,6 +6,7 @@ import com.agent.codegen.exception.LlmGenerationException;
 import com.agent.codegen.graph.nodes.CoderNode;
 import com.agent.codegen.graph.nodes.GuardrailNode;
 import com.agent.codegen.graph.nodes.ReviewerNode;
+import dev.langchain4j.model.chat.ChatModel;
 import org.bsc.langgraph4j.CompiledGraph;
 import org.bsc.langgraph4j.StateGraph;
 import org.slf4j.Logger;
@@ -82,6 +83,7 @@ public class MethodWorkflowService {
         }
 
         if (!finalState.isSafeAndInScope()) {
+            log.info("Guardrail violation detected: {}", finalState.getRejectionReason());
             throw new GuardrailViolationException(finalState.getRejectionReason());
         }
 
